@@ -25,10 +25,10 @@ export default function AboutSection() {
             {/* Image */}
             <div className=" rounded-lg overflow-hidden mb-10">
               <Image
-                src="/images/about1.png"
+                src="/images/new2.png"
                 alt="About Sri Lanka"
                 width={600}
-                height={100}
+                height={200}
                 className=" shadow-xl"
               />
             </div>
