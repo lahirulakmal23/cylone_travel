@@ -12,7 +12,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#0f1923] text-white">
+    <footer className="bg-[#0f1923] text-white mt-10">
       {/* Main Footer Grid */}
       <div className=" mx-12 px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand Column */}
