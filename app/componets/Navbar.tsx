@@ -107,7 +107,7 @@ const Navbar = () => {
             {/* Contact */}
             <li>
               <Link
-                href="/contact"
+                href="/trip-plan"
                 className="hover:text-[#007A78] transition duration-200"
               >
                 Contact
