@@ -1,95 +1,73 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { MapPin } from "lucide-react";
 import { galleryItems } from "../data/galleryData";
+import Navbar from "../componets/Navbar";
 
-const filters = [
-  "All",
-  "Beaches",
-  "Wildlife",
-  "Hill Country",
-  "Cultural Sites",
-  "Food & Cuisine",
+// Repeating bento pattern: two small tiles, then one large 2x2 tile, cycling.
+// Combined with `grid-flow-dense`, this naturally packs into the
+// "2 small + 1 large" bento layout regardless of how many items exist.
+const BENTO_PATTERN = [
+  "col-span-1 row-span-1",
+  "col-span-1 row-span-1",
+  "col-span-2 row-span-2",
+  "col-span-2 row-span-2",
+  "col-span-1 row-span-1",
+  "col-span-1 row-span-1",
 ];
 
 export default function GallerySection() {
-  const [activeFilter, setActiveFilter] = useState("All");
-
-  const filteredItems =
-    activeFilter === "All"
-      ? galleryItems
-      : galleryItems.filter(
-          (item) => item.category === activeFilter
-        );
-
   return (
-    <section className="py-12 bg-gray-50">
-      <div className="lg:mx-12   px-4 sm:px-6 lg:px-8">
-
+    <section className=" bg-gray-50">
+      
+      <div className=" mt-10  ">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="font-[family-name:var(--font-playfair)] text-4xl md:text-5xl font-bold text-teal-700 ">
-            Gallery
-          </h2>
-
-          <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
-            Explore the visual beauty of Sri Lanka through our
-            collection of high-quality images.
+          <p className="uppercase tracking-wide text-sm font-semibold text-[#007A78] py-4 ">
+            A land of places like no other
           </p>
+
+          <h2 className=" font-[family-name:var(--font-playfair)] text-2xl md:text-3xl font-semibold tracking-wide ">
+            Fortresses, forests, temples, treasures
+            <br />
+            <span className="font-light ">Magical destinations</span>
+          </h2>
         </div>
 
-        {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              onClick={() => setActiveFilter(filter)}
-              className={`px-5 py-2 rounded-full border transition-all duration-300 ${
-                activeFilter === filter
-                  ? "bg-[#FF6F43] text-white border-[#FF6F43]"
-                  : "bg-white text-gray-700 border-gray-200 hover:bg-gray-100"
-              }`}
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
-
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredItems.map((item) => (
+        {/* Gallery Bento Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[180px] sm:auto-rows-[220px] grid-flow-dense gap-1">
+          {galleryItems.map((item, index) => (
             <div
               key={item.id}
-              className="group relative overflow-hidden rounded-md cursor-pointer"
+              className={`group relative overflow-hidden cursor-pointer ${
+                BENTO_PATTERN[index % BENTO_PATTERN.length]
+              }`}
             >
-              <div className="relative aspect-[4/5]">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+              />
 
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+              {/* Permanent gradient for text legibility, slightly deepens on hover */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent transition-all duration-500 group-hover:from-black/90" />
 
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-all duration-500" />
+              {/* Content — always visible, matching the reference layout */}
+              <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6">
+                <h3 className="text-white text-xl sm:text-2xl font-bold font-[family-name:var(--font-playfair)]">
+                  {item.title}
+                </h3>
 
-                {/* Content */}
-                <div className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
-                  <h3 className="text-white text-xl font-bold  font-[family-name:var(--font-playfair)]">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-gray-200 text-sm mt-2">
-                    {item.description}
-                  </p>
+                <div className="mt-1.5 flex items-center gap-1.5 text-sm text-white/90">
+                  <MapPin size={14} className="text-[#FF6F43]" />
+                  <span className="font-medium">{item.category}</span>
                 </div>
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

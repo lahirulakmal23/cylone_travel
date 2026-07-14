@@ -2,21 +2,10 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { slides } from "../data/hero";
 
-const slides = [
-  {
-    src: "/images/slide7.jpg",
-    alt: "Sri Lanka Landscape",
-  },
-  {
-    src: "/images/slider2.jpg",
-    alt: "Sri Lanka Beach",
-  },
-  {
-    src: "/images/slider3.jpg",
-    alt: "Sri Lanka Temple",
-  },
-];
+
 
 const Hero = () => {
   const [current, setCurrent] = useState(0);
@@ -35,7 +24,7 @@ const Hero = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       goTo((current + 1) % slides.length);
-    }, 5000);
+    }, 4000);
     return () => clearInterval(timer);
   }, [current, goTo]);
 
@@ -43,11 +32,17 @@ const Hero = () => {
     <section className="relative w-full h-screen min-h-[600px] overflow-hidden">
       {/* Slides */}
       {slides.map((slide, i) => (
-        <div
+        <motion.div
           key={i}
           className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
             i === current ? "opacity-100 z-10" : "opacity-0 z-0"
           }`}
+          initial={{ scale: 1 }}
+          animate={{  scale: 1.15}}
+            transition={{
+        duration: 12,
+        ease: "easeInOut"
+    }}
         >
           <Image
             src={slide.src}
@@ -57,7 +52,8 @@ const Hero = () => {
             className="object-cover brightness-[0.55]"
             sizes="100vw"
           />
-        </div>
+        </motion.div>  
+
       ))}
 
       {/* Gradient overlay */}
@@ -71,22 +67,34 @@ const Hero = () => {
         </span>
 
         {/* Headline */}
-        <h1 className="text-5xl sm:text-6xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight drop-shadow-2xl mb-4 font-[family-name:var(--font-playfair)]">
+        <motion.h1 
+          className="text-5xl sm:text-6xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight drop-shadow-2xl mb-4 font-[family-name:var(--font-playfair)]"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4}}
+        >
           Discover the Pearl of the <br/> 
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400">
            Indian Ocean 
           </span>
-        </h1>
+        </motion.h1>
 
         {/* Subheading */}
-        <p className="mt-2 text-base sm:text-lg md:text-xl text-white/80 max-w-xl leading-relaxed">
+        <motion.p className="mt-2 text-base sm:text-lg md:text-xl text-white/80 max-w-xl leading-relaxed"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.6}}
+        >
           Your ultimate travel guide to the wonders, culture, and breathtaking
           landscapes of Sri Lanka.
-        </p>
+        </motion.p>
 
         {/* CTA Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
-          <button className="group relative px-8 py-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white font-semibold text-sm sm:text-base tracking-wide shadow-lg hover:shadow-orange-500/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden">
+          <motion.button className="group relative px-8 py-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white font-semibold text-sm sm:text-base tracking-wide shadow-lg hover:shadow-orange-500/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}>
             <span className="relative z-10 flex items-center gap-2">
               <svg
                 className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300"
@@ -98,15 +106,19 @@ const Hero = () => {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"
+                  
                 />
               </svg>
               Explore Now
             </span>
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-          </button>
+          </motion.button>
 
-          <button className="group px-8 py-3 rounded-full border-2 border-white/60 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm sm:text-base tracking-wide hover:bg-white hover:text-gray-900 hover:border-white hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2">
+          <motion.button className="group px-8 py-3 rounded-full border-2 border-white/60 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm sm:text-base tracking-wide hover:bg-white hover:text-gray-900 hover:border-white hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          > 
             <svg
               className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
               fill="none"
@@ -121,7 +133,7 @@ const Hero = () => {
               />
             </svg>
             Plan Your Tour
-          </button>
+          </motion.button>
         </div>
       </div>
 
