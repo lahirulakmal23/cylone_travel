@@ -12,7 +12,7 @@ export default function AboutSection() {
           <div>
 
             {/* Subheading */}
-            <p className="uppercase tracking-[0.25em] text-green-500 text-sm font-medium mb-4">
+            <p className="uppercase tracking-[0.25em] text-[#007A78] text-sm font-medium mb-4">
               About Us
             </p>
 
