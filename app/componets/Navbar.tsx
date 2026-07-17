@@ -93,6 +93,15 @@ const Navbar = () => {
                 Gallery
               </Link>
             </li>
+            {/*planing trip*/}
+            <li>
+              <Link 
+                href="/trip-plan"
+                className="hover:text-[#007A78] transition duration-200"
+              >
+                Plan Your Trip
+              </Link>
+            </li>
 
             {/* Blog */}
             <li>

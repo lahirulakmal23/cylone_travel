@@ -16,7 +16,7 @@ function Banner() {
 
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-          <h1 className="text-2xl font-bold text-white md:text-4xl font-[family-name:var(--font-playfair)]">
+          <h1 className="text-3xl font-bold text-white md:text-5xl font-[family-name:var(--font-playfair)]">
             Ready for Your Sri Lanka <br />
             Adventure?
           </h1>
@@ -32,7 +32,7 @@ function Banner() {
               className="inline-flex items-center gap-2 bg-[#FF6F43] text-white px-4 py-2 rounded-full text-sm font-medium border border-white/20 hover:bg-white hover:text-[#1A2B49] transition-all duration-300"
             >
               Popular Tours
-              <span>→</span>
+              
             </a>
             <a
               href="/destinations"

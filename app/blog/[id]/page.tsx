@@ -37,7 +37,7 @@ export default function BlogDetailPage() {
           />
           <div className="absolute inset-0 bg-black/40" />
 
-          <div className="relative mx-auto flex h-full max-w-3xl flex-col items-start justify-end px-4 pb-8 sm:px-6">
+          <div className="relative mx-auto flex h-full max-w-6xl flex-col items-start justify-end px-4 pb-8 sm:px-6">
             <span
               className={`text-xs font-semibold px-3 py-1 rounded-full ${
                 BADGE[post.category] ?? "bg-gray-100 text-gray-600"
@@ -55,7 +55,7 @@ export default function BlogDetailPage() {
         </div>
 
         {/* Article body */}
-        <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+        <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <p className="text-base leading-7 text-gray-700">{post.description}</p>
 
           {/* Placeholder body content — replace with full article content

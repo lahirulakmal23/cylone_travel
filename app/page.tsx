@@ -6,6 +6,8 @@ import About from "./pages/about-us/page";
 import Footer from "./componets/Footer";
 import Stats from "./section/stats";
 import Banner from "./componets/Banner";
+import ExploreSection from "./section/Exploresection";
+import ExploreByExperience from "./componets/ExploreByExperience";
 
 
 export default function Home() {
@@ -16,8 +18,11 @@ export default function Home() {
         <Stats/>
         <Destinations/>
         <GallerySection/>
+        <ExploreSection/>
         <About/>  
+         <ExploreByExperience/>
         <Banner/>
+       
         <Footer/>
 
     </main>
