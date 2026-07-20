@@ -4,6 +4,7 @@ import { useState } from "react";
 import TripDetailsForm from "../componets/trip-planner/TripDetailsForm";
 import TripBuilder from "../componets/trip-planner/TripBuilder";
 import type { TripDetails, Itinerary } from "../componets/trip-planner/types";
+import Navbar from "../componets/Navbar";
 
 const EMPTY_TRIP_DETAILS: TripDetails = {
   duration: "",
@@ -85,6 +86,7 @@ export default function PlanYourTripPage() {
 
   return (
     <main className="min-h-screen bg-teal-50/30">
+      <Navbar />
       <div className="mx-20 px-6 py-12">
         <header className="mb-10">
           <h1 className="font-serif text-4xl font-bold text-teal-700 sm:text-5xl">

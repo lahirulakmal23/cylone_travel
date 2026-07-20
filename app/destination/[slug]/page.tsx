@@ -58,7 +58,7 @@ export default function DestinationDetailPage({ params }: Props) {
 
       {/* Details */}
       <section className="bg-gray-50 py-12 px-4 sm:px-8 lg:px-16">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
 
           {/* Quick info bar */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10">
