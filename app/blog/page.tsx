@@ -22,10 +22,11 @@ const BlogPage = () => {
   });
 
   return (
-    <main className="min-h-screen bg-gray-50 font-sans">
+    
+    <main className="min-h-screen bg-gray-50 ">
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <Navbar />
-      <section className="mx-16 px-6 pt-14 pb-8">
+      <section className="lg:mx-16 px-6 pt-14 pb-8">
         <h1 className="text-5xl font-extrabold text-teal-800 tracking-tight mb-2 ">
           Travel Blog
         </h1>
@@ -76,7 +77,7 @@ const BlogPage = () => {
       </section>
 
       {/* ── Featured Post ────────────────────────────────────────────────── */}
-      <section className="mx-16 px-6 mb-14">
+      <section className="lg:mx-16 px-6 mb-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-md overflow-hidden shadow-xl bg-white">
           {/* Left — Image */}
           <div className="relative h-72 sm:h-96 lg:h-full min-h-[380px]">
@@ -132,7 +133,7 @@ const BlogPage = () => {
       </section>
 
       {/* ── Blog Cards Grid ──────────────────────────────────────────────── */}
-      <section className=" mx-16 px-6 ">
+      <section className=" lg:mx-16 px-6 ">
         {filteredCards.length === 0 ? (
           <div className="text-center py-20 text-gray-400 text-lg">
             No articles found. Try a different search or filter.
