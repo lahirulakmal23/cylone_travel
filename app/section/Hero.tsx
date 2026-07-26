@@ -4,8 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { slides } from "../data/hero";
-
-
+import Link from "next/link";
 
 const Hero = () => {
   const [current, setCurrent] = useState(0);
@@ -91,6 +90,7 @@ const Hero = () => {
 
         {/* CTA Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
+          <Link href="/error">
           <motion.button className="group relative px-8 py-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white font-semibold text-sm sm:text-base tracking-wide shadow-lg hover:shadow-orange-500/40 hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -113,7 +113,8 @@ const Hero = () => {
             </span>
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
           </motion.button>
-
+          </Link>
+          <Link href="/error">
           <motion.button className="group px-8 py-3 rounded-full border-2 border-white/60 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm sm:text-base tracking-wide hover:bg-white hover:text-gray-900 hover:border-white hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -134,6 +135,8 @@ const Hero = () => {
             </svg>
             Plan Your Tour
           </motion.button>
+          </Link>
+
         </div>
       </div>
 
