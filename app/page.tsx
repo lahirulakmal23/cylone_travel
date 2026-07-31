@@ -8,6 +8,8 @@ import Stats from "./section/stats";
 import Banner from "./componets/Banner";
 import ExploreSection from "./section/Exploresection";
 import ExploreByExperience from "./componets/ExploreByExperience";
+import Testimonials from "./componets/Testimornial";
+import PromoBanners from "./componets/Promobanners";
 
 
 export default function Home() {
@@ -19,9 +21,11 @@ export default function Home() {
         <Destinations/>
         <GallerySection/>
         <ExploreSection/>
-        <About/>  
-         <ExploreByExperience/>
+        <About/> 
+        <PromoBanners/> 
+        <ExploreByExperience/>
         <Banner/>
+        <Testimonials/>
        
         <Footer/>
 
