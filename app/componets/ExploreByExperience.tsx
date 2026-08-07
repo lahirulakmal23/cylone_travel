@@ -52,7 +52,7 @@ const experiences: Experience[] = [
 export default function ExploreByExperience() {
   return (
     <section className="bg-teal-50/30 px-4 py-16 sm:px-6 lg:px-8 mb-10">
-      <div className="mx-10 max-w-8xl ">
+      <div className="lg:mx-12 max-w-8xl ">
         {/* Header */}
         <div className="mb-10 text-center sm:mb-14">
           <h2 className="font-[family-name:var(--font-playfair)] text-3xl font-bold text-gray-900 sm:text-4xl">
