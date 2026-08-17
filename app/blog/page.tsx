@@ -22,7 +22,7 @@ const BlogPage = () => {
   });
 
   return (
-    
+
     <main className="min-h-screen bg-gray-50 ">
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <Navbar />
@@ -63,11 +63,10 @@ const BlogPage = () => {
               <button
                 key={f}
                 onClick={() => setActiveFilter(f)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                  activeFilter === f
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${activeFilter === f
                     ? "bg-teal-500 text-white shadow-md shadow-teal-200"
                     : "bg-white border border-gray-200 text-gray-600 hover:border-teal-400 hover:text-teal-600"
-                }`}
+                  }`}
               >
                 {f}
               </button>
@@ -161,9 +160,8 @@ const BlogPage = () => {
                   {/* Category + Date */}
                   <div className="flex items-center justify-between mb-3">
                     <span
-                      className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                        BADGE[post.category] ?? "bg-gray-100 text-gray-600"
-                      }`}
+                      className={`text-xs font-semibold px-3 py-1 rounded-full ${BADGE[post.category] ?? "bg-gray-100 text-gray-600"
+                        }`}
                     >
                       {post.category}
                     </span>
