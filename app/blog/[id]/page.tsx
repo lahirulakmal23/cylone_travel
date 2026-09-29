@@ -39,9 +39,8 @@ export default function BlogDetailPage() {
 
           <div className="relative mx-auto flex h-full max-w-6xl flex-col items-start justify-end px-4 pb-8 sm:px-6">
             <span
-              className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                BADGE[post.category] ?? "bg-gray-100 text-gray-600"
-              }`}
+              className={`text-xs font-semibold px-3 py-1 rounded-full ${BADGE[post.category] ?? "bg-gray-100 text-gray-600"
+                }`}
             >
               {post.category}
             </span>
