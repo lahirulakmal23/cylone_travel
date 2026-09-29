@@ -8,7 +8,7 @@ const Navbar = () => {
     <header className=" bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50  ">
 
       <div className=" lg:mx-12 px-6 lg:px-10 sm:mx-6">
-        
+
         <nav className="flex items-center justify-between h-20   ">
 
           {/* LEFT SIDE - LOGO */}
@@ -23,7 +23,7 @@ const Navbar = () => {
 
           {/* CENTER - NAV LINKS */}
           <ul className="hidden lg:flex items-center gap-10 text-[#1A2B49] font-semibold ">
-            
+
             {/* Home */}
             <li>
               <Link
@@ -43,7 +43,7 @@ const Navbar = () => {
 
               {/* Dropdown */}
               <div className="absolute top-10 left-0 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 bg-white shadow-lg rounded-lg w-52 py-3 border border-gray-100">
-                
+
                 <Link
                   href="/destination"
                   className="block px-5 py-2 hover:bg-gray-50 hover:text-[#007A78]"
@@ -95,7 +95,7 @@ const Navbar = () => {
             </li>
             {/*planing trip*/}
             <li>
-              <Link 
+              <Link
                 href="/trip-plan"
                 className="hover:text-[#007A78] transition duration-200"
               >
