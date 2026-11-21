@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "../componets/Navbar";
+import Navbar from "../components/Navbar";
 import { BADGE, FILTERS, POSTS } from "../data/postData";
 
 const BlogPage = () => {
@@ -26,13 +26,26 @@ const BlogPage = () => {
     <main className="min-h-screen bg-gray-50 ">
       {/* ── Header ───────────────────────────────────────────────────────── */}
       <Navbar />
-      <section className="lg:mx-16 px-6 pt-14 pb-8">
-        <h1 className="text-5xl font-extrabold text-teal-800 tracking-tight mb-2 ">
-          Travel Blog
-        </h1>
-        <p className="text-gray-500 text-lg mb-8">
-          Stories, tips, and guides to enhance your Sri Lankan adventure.
-        </p>
+      <section className="relative min-h-[340px] overflow-hidden md:min-h-[400px]">
+        <Image
+          src="/images/nine-arch.jpg"
+          alt="Nine Arch Bridge surrounded by Sri Lanka's lush hill country"
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="relative z-10 flex flex-col items-start lg:mx-16 px-6 pb-12 pt-36 text-left">
+          <h1 className="mb-4 font-[family-name:var(--font-playfair)] text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl">
+            Travel Blog
+          </h1>
+          <p className="text-base leading-relaxed text-white/90 sm:text-lg">
+            Stories, tips, and guides to enhance your Sri Lankan adventure.
+          </p>
+        </div>
+      </section>
+      <section className="lg:mx-16 px-6 pt-8 pb-8">
 
         {/* Search + Filters */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -77,7 +90,7 @@ const BlogPage = () => {
 
       {/* ── Featured Post ────────────────────────────────────────────────── */}
       <section className="lg:mx-16 px-6 mb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-md overflow-hidden shadow-xl bg-white">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-xl overflow-hidden shadow-xl bg-white">
           {/* Left — Image */}
           <div className="relative h-72 sm:h-96 lg:h-full min-h-[380px]">
             <Image
@@ -142,7 +155,7 @@ const BlogPage = () => {
             {filteredCards.map((post) => (
               <article
                 key={post.id}
-                className="bg-white rounded-md overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col group"
+                className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col group"
               >
                 {/* Card Image */}
                 <div className="relative h-52 overflow-hidden">

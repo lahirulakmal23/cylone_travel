@@ -1,15 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import {
-  Mail,
-  Phone,
-  MapPin,
-
-  Send,
-} from "lucide-react";
-import Navbar from "../componets/Navbar";
-import Footer from "../componets/Footer";
+import Image from "next/image";
+import { Mail, Phone, MapPin, Send, CheckCircle2, Sparkles } from "lucide-react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { motion } from "framer-motion";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface ContactFormValues {
@@ -28,24 +24,22 @@ const CONTACT_INFO = [
   {
     id: "email",
     icon: Mail,
-    title: "Quick Contact",
-    lines: ["info@ceylontravel.com", "support@ceylontravel.com"],
+    title: "Quick Email",
+    lines: ["info@travelsrilanka.com", "support@travelsrilanka.com"],
   },
   {
     id: "phone",
     icon: Phone,
-    title: "Phone Number",
+    title: "Phone & WhatsApp",
     lines: ["+94 11 234 5678", "+94 77 987 6543"],
   },
   {
     id: "address",
     icon: MapPin,
-    title: "Headquarters",
-    lines: ["42 Galle Road, Colombo 03", "Sri Lanka"],
+    title: "Colombo Office",
+    lines: ["123 Galle Road, Colombo 03", "Sri Lanka"],
   },
 ];
-
-
 
 const INITIAL_VALUES: ContactFormValues = {
   firstName: "",
@@ -88,7 +82,7 @@ interface FieldProps {
 function Field({ label, id, type = "text", placeholder, error, value, onChange, textarea }: FieldProps) {
   const errorId = `${id}-error`;
   const sharedClass = [
-    "w-full rounded-lg border bg-gray-50 px-4 py-3 text-sm text-gray-700 placeholder:text-gray-400 outline-none transition-all focus:bg-white focus:ring-2",
+    "w-full rounded-xl border bg-gray-50 px-4 py-3 text-sm text-gray-800 placeholder:text-gray-400 outline-none transition-all duration-200 focus:bg-white focus:ring-2",
     error
       ? "border-red-300 focus:ring-red-400"
       : "border-gray-200 focus:ring-teal-500 focus:border-teal-500",
@@ -96,7 +90,7 @@ function Field({ label, id, type = "text", placeholder, error, value, onChange, 
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-semibold text-gray-700">
+      <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-gray-700">
         {label}
       </label>
       {textarea ? (
@@ -125,7 +119,7 @@ function Field({ label, id, type = "text", placeholder, error, value, onChange, 
         />
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-red-600">
+        <p id={errorId} role="alert" className="text-xs font-semibold text-red-500">
           {error}
         </p>
       )}
@@ -144,7 +138,6 @@ export default function ContactPage() {
   ) {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
-    // Clear field error on change
     if (errors[name as keyof ContactFormValues]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -157,81 +150,103 @@ export default function ContactPage() {
 
     if (Object.keys(validationErrors).length > 0) return;
 
-    // No backend yet — swap this for a POST to /api/contact when ready
     setSubmitted(true);
     setValues(INITIAL_VALUES);
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 font-sans">
-        <Navbar />
+    <main className="min-h-screen bg-gray-50/70 font-sans flex flex-col justify-between">
+      <Navbar />
+
       {/* ── Hero Banner ───────────────────────────────────────────────────── */}
-      <section className="relative h-[280px] w-full overflow-hidden sm:h-[340px] md:h-[400px]">
-        <img
+      <section className="relative min-h-[340px] overflow-hidden md:min-h-[400px]">
+        <Image
           src="/images/contact.jpg"
           alt="Contact Ceylon Travel"
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          sizes="100vw"
+          className="object-cover brightness-[0.5]"
         />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 text-center sm:px-6">
-          <span className="mb-3 inline-block rounded-full border border-teal-300 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-teal-300">
-            Write To Us
-          </span>
-          <h1
-            className="text-3xl font-extrabold text-white sm:text-4xl md:text-5xl"
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/60" />
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start px-4 pb-12 pt-36 text-left sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-teal-300/40 bg-teal-900/40 backdrop-blur-md px-4 py-1 text-xs font-semibold uppercase tracking-widest text-teal-300"
+          >
+            <Sparkles size={13} />
+            <span>Write To Our Travel Specialists</span>
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-3xl font-extrabold text-white sm:text-4xl md:text-5xl tracking-tight"
             style={{ fontFamily: "var(--font-playfair)" }}
           >
             Get In Touch
-          </h1>
-          <p className="mt-3 max-w-xl text-sm text-gray-200 sm:text-base">
-            Have a question about a tour, or ready to start planning your Sri
-            Lankan adventure? We&apos;re here to help.
-          </p>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mt-3 max-w-xl text-sm text-gray-200 sm:text-base"
+          >
+            Have questions about a custom itinerary or ready to plan your Sri Lankan getaway? We are here to guide you.
+          </motion.p>
         </div>
       </section>
 
       {/* ── Main content ──────────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_480px]">
-
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_440px]">
           {/* ── Left — Contact form ─────────────────────────────────────── */}
-          <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-10">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="rounded-xl bg-white p-6 shadow-sm border border-gray-100 sm:p-10"
+          >
             <h2
-              className="text-3xl font-extrabold text-gray-900"
+              className="text-2xl sm:text-3xl font-extrabold text-gray-900"
               style={{ fontFamily: "var(--font-playfair)" }}
             >
-              Let&apos;s Talk!
+              Let&apos;s Start Your Journey
             </h2>
             <p className="mt-2 text-sm text-gray-500">
-              Fill out the form below and our travel experts will get back to
-              you within 24 hours.
+              Fill out the form below and our Sri Lanka travel team will respond within 24 hours.
             </p>
 
             {submitted ? (
-              <div className="mt-8 rounded-xl bg-teal-50 p-6 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-teal-100">
-                  <Send size={22} className="text-teal-700" />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mt-8 rounded-xl bg-teal-50 border border-teal-200 p-8 text-center"
+              >
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-teal-100 text-teal-700 shadow-xs">
+                  <CheckCircle2 size={28} />
                 </div>
-                <h3 className="text-base font-bold text-teal-800">
-                  Message Sent!
+                <h3 className="text-lg font-bold text-teal-900">
+                  Message Sent Successfully!
                 </h3>
-                <p className="mt-1 text-sm text-teal-600">
-                  Thank you for reaching out. We&apos;ll be in touch shortly.
+                <p className="mt-2 text-sm text-teal-700 max-w-md mx-auto">
+                  Thank you for reaching out. A dedicated travel consultant will review your request and contact you shortly.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="mt-4 text-sm font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-900"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-teal-800 underline underline-offset-4 hover:text-teal-950"
                 >
                   Send another message
                 </button>
-              </div>
+              </motion.div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <Field
                     id="firstName"
                     label="First Name"
-                    placeholder="e.g. Ashan"
+                    placeholder="e.g. Shan"
                     value={values.firstName}
                     onChange={handleChange}
                     error={errors.firstName}
@@ -239,7 +254,7 @@ export default function ContactPage() {
                   <Field
                     id="lastName"
                     label="Last Name"
-                    placeholder="e.g. Perera"
+                    placeholder="e.g. Fernando"
                     value={values.lastName}
                     onChange={handleChange}
                     error={errors.lastName}
@@ -258,7 +273,7 @@ export default function ContactPage() {
                   />
                   <Field
                     id="phone"
-                    label="Phone (optional)"
+                    label="Phone / WhatsApp (Optional)"
                     type="tel"
                     placeholder="+94 77 000 0000"
                     value={values.phone}
@@ -270,7 +285,7 @@ export default function ContactPage() {
                 <Field
                   id="subject"
                   label="Subject"
-                  placeholder="e.g. Custom tour inquiry"
+                  placeholder="e.g. Custom 10-day private family tour"
                   value={values.subject}
                   onChange={handleChange}
                   error={errors.subject}
@@ -278,84 +293,90 @@ export default function ContactPage() {
 
                 <Field
                   id="message"
-                  label="Message"
-                  placeholder="Tell us about your travel plans, dates, group size, or any questions..."
+                  label="Travel Plans & Questions"
+                  placeholder="Tell us your tentative dates, preferred destinations, group size, and interests..."
                   value={values.message}
                   onChange={handleChange}
                   error={errors.message}
                   textarea
                 />
 
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02, boxShadow: "0 0 20px rgba(0, 122, 120, 0.3)" }}
+                  whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-8 py-3 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#007A78] to-teal-700 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-md hover:from-teal-800 hover:to-teal-900 transition-all duration-200"
                 >
                   <Send size={16} />
-                  Send Message
-                </button>
+                  <span>Send Inquiry</span>
+                </motion.button>
               </form>
             )}
-          </div>
+          </motion.div>
 
           {/* ── Right — Info cards + map ─────────────────────────────────── */}
-          <div className="flex flex-col gap-6">
-
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col gap-6"
+          >
             {/* Contact info cards */}
-            <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-              <div className="space-y-6">
+            <div className="rounded-xl bg-white p-6 shadow-sm border border-gray-100 sm:p-8 space-y-6">
+              <h3
+                className="text-xl font-bold text-gray-900 mb-4"
+                style={{ fontFamily: "var(--font-playfair)" }}
+              >
+                Our Contact Details
+              </h3>
+              <div className="space-y-5">
                 {CONTACT_INFO.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.id} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-teal-50">
-                        <Icon size={18} className="text-teal-700" />
+                    <motion.div
+                      key={item.id}
+                      whileHover={{ x: 4 }}
+                      transition={{ type: "spring", stiffness: 300 }}
+                      className="flex items-start gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors"
+                    >
+                      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                        <Icon size={20} />
                       </div>
                       <div>
                         <p className="text-sm font-bold text-gray-900">
                           {item.title}
                         </p>
                         {item.lines.map((line) => (
-                          <p key={line} className="text-sm text-gray-500">
+                          <p key={line} className="text-xs sm:text-sm text-gray-500 font-medium">
                             {line}
                           </p>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
-
-              {/* Follow us */}
-              <div className="mt-8 border-t border-gray-100 pt-6">
-                <p
-                  className="mb-3 text-lg font-extrabold text-gray-900"
-                  style={{ fontFamily: "var(--font-playfair)" }}
-                >
-                  Follow Us
-                </p>
-                <div className="flex gap-3">
-                  
-                </div>
-              </div>
             </div>
 
-            {/* Google Maps embed — Colombo, Sri Lanka */}
-            <div className="overflow-hidden rounded-2xl shadow-sm">
+            {/* Google Maps embed */}
+            <div className="overflow-hidden rounded-xl shadow-sm border border-gray-100 bg-white p-2">
               <iframe
                 title="Ceylon Travel Office — Colombo, Sri Lanka"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63371.79846348267!2d79.82118864648437!3d6.921837200000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae253d10f7a7003%3A0x320b2e4d32d3838d!2sColombo%2C%20Sri%20Lanka!5e0!3m2!1sen!2s!4v1718000000000!5m2!1sen!2s"
                 width="100%"
-                height="280"
+                height="260"
+                className="rounded-xl"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-
-          </div>
+          </motion.div>
         </div>
       </section>
+
       <Footer />
     </main>
   );

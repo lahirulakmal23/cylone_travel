@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Travel Sri Lanka
 
-## Getting Started
+A Sri Lanka travel website built with Next.js 16, React 19, Tailwind CSS 4, Framer Motion, and Lucide icons. It includes destinations, tours, stories, events, a gallery, and a trip planner.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. Use `npm run lint` to check code and `npm run build` to make a production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Trip planner setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The `/trip-plan` page calls `POST /api/plan-trip`, which uses the Anthropic API. Add this server-side variable to `.env.local` to enable generated itineraries:
 
-## Learn More
+```text
+ANTHROPIC_API_KEY=your_key_here
+```
 
-To learn more about Next.js, take a look at the following resources:
+The rest of the site can run without this key. Keep `.env.local` out of version control.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | Purpose |
+| --- | --- |
+| `app/page.tsx` | Home page section order |
+| `app/sections/` | Home page sections; styled sections keep their component and CSS module together in `events/`, `plan-trip/`, and `whats-new/` |
+| `app/components/` | Shared navigation, footer, cards, and feature components |
+| `app/data/` | Local destination, tour, story, event, and gallery content |
+| `app/api/plan-trip/route.ts` | Server endpoint for itinerary generation |
+| `public/images/` | Local images used by pages and sections |
+| `app/globals.css` | Tailwind import and global theme variables |
 
-## Deploy on Vercel
+The main routes are `/`, `/destination`, `/tours`, `/blog`, `/events`, `/gallery`, `/trip-plan`, and `/contact`. Destination, tour, and blog detail pages use dynamic route folders.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To edit a home page section, update its component in `app/sections/`. Update the matching CSS module in the same folder when it has one. To change cards or copy, start with the matching file in `app/data/`. The root layout in `app/layout.tsx` defines the Inter, Playfair Display, and Poppins font variables.

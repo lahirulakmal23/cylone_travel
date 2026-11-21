@@ -1,10 +1,10 @@
 "use client";
-
 import { useState } from "react";
-import TripDetailsForm from "../componets/trip-planner/TripDetailsForm";
-import TripBuilder from "../componets/trip-planner/TripBuilder";
-import type { TripDetails, Itinerary } from "../componets/trip-planner/types";
-import Navbar from "../componets/Navbar";
+import TripDetailsForm from "../components/trip-planner/TripDetailsForm";
+import TripBuilder from "../components/trip-planner/TripBuilder";
+import type { TripDetails, Itinerary } from "../components/trip-planner/types";
+import Navbar from "../components/Navbar";
+import Image from "next/image";
 
 const EMPTY_TRIP_DETAILS: TripDetails = {
   duration: "",
@@ -86,8 +86,35 @@ export default function PlanYourTripPage() {
 
   return (
     <main className="min-h-screen bg-teal-50/30">
+
       <Navbar />
-      <div className="mx-20 px-6 py-12">
+      <section className="relative h-[300px] md:h-[400px] overflow-hidden font-sans">
+        <Image
+          src="/images/beaches.webp"
+          alt="Tours Banner"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+          <p className="mb-4 text-sm font-medium text-white/80">
+            Home /Plan your trip
+          </p>
+
+          <h1 className="text-4xl font-bold text-white md:text-6xl font-[family-name:var(--font-playfair)]">
+            Plan Your Trip
+          </h1>
+
+          <p className="mt-4 max-w-2xl text-sm text-gray-200 md:text-lg">
+            Discover unforgettable destinations, cultural experiences,
+            and adventures tailored for every traveler.
+          </p>
+        </div>
+      </section>
+      <div className="lg:mx-20 px-6 py-12">
         <header className="mb-10">
           <h1 className="font-serif text-4xl font-bold text-teal-700 sm:text-5xl">
             Plan Your Perfect Trip

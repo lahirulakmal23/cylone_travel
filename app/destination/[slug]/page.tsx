@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { destinations } from "../../data/detination";
+import { destinations } from "../../data/destinations";
 import { notFound } from "next/navigation";
 import { use } from "react";
 
@@ -33,7 +33,7 @@ export default function DestinationDetailPage({ params }: Props) {
         <div className="absolute top-6 left-6">
           <Link
             href="/destination"
-           className="mt-4 self-start inline-flex items-center gap-1.5  border border-white/30 text-white text-sm font-sm px-4 py-1 rounded-full hover:bg-white hover:text-gray-900 transition-all duration-300"
+            className="mt-4 self-start inline-flex items-center gap-1.5  border border-white/30 text-white text-sm font-sm px-4 py-1 rounded-full hover:bg-white hover:text-gray-900 transition-all duration-300"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />

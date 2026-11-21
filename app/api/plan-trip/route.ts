@@ -1,6 +1,6 @@
 // app/api/plan-trip/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import type { TripDetails, Itinerary } from "../../componets/trip-planner/types";
+import type { TripDetails, Itinerary } from "../../components/trip-planner/types";
 
 const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
 

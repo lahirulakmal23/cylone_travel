@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import TourCard from "../componets/tours/TourCard";
-import TourFilters from "../componets/tours/TourFilters";
+import TourCard from "../components/tours/TourCard";
+import TourFilters from "../components/tours/TourFilters";
 import { tours } from "../data/tourData";
-import Navbar from "../componets/Navbar";
+import Navbar from "../components/Navbar";
 
 export default function ToursPage() {
   const [search, setSearch] = useState("");
@@ -42,7 +42,7 @@ export default function ToursPage() {
       <Navbar />
 
       {/* Hero Banner */}
-      <section className="relative h-[300px] md:h-[400px] overflow-hidden font-sans">
+      <section className="relative min-h-[340px] overflow-hidden md:min-h-[400px]">
         <Image
           src="/images/slide7.jpg"
           alt="Tours Banner"
@@ -52,7 +52,7 @@ export default function ToursPage() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+        <div className="relative z-10 lg:mx-12"><div className="container mx-auto flex flex-col items-start px-4 pb-12 pt-36 text-left sm:px-6">
           <p className="mb-4 text-sm font-medium text-white/80">Home / Tours</p>
           <h1 className="text-4xl font-bold text-white md:text-6xl font-[family-name:var(--font-playfair)]">
             Search Tours
@@ -61,7 +61,7 @@ export default function ToursPage() {
             Discover unforgettable destinations, cultural experiences,
             and adventures tailored for every traveler.
           </p>
-        </div>
+        </div></div>
       </section>
 
       {/* Tours Section */}
@@ -78,8 +78,8 @@ export default function ToursPage() {
               activity={activity} setActivity={setActivity}
               onReset={handleReset}
             />
-          
-          
+
+
             <div>
               <h2 className="mb-8 text-xl font-bold text-slate-900">
                 {filteredTours.length} Tour{filteredTours.length !== 1 ? "s" : ""} Found
