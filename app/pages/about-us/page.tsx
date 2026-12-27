@@ -12,7 +12,7 @@ export default function AboutSection() {
           <div>
 
             {/* Subheading */}
-            <p className="uppercase tracking-[0.25em] text-green-500 text-sm font-medium mb-4">
+            <p className="uppercase tracking-[0.25em] text-[#007A78] text-sm font-medium mb-4">
               About Us
             </p>
 
@@ -23,12 +23,12 @@ export default function AboutSection() {
             </h2>
 
             {/* Image */}
-            <div className=" rounded-lg overflow-hidden mb-10">
+            <div className=" rounded-xl overflow-hidden mb-10">
               <Image
-                src="/images/about1.png"
+                src="/images/new2.png"
                 alt="About Sri Lanka"
                 width={600}
-                height={100}
+                height={200}
                 className=" shadow-xl"
               />
             </div>
@@ -40,11 +40,11 @@ export default function AboutSection() {
           <div className="space-y-8">
 
             <p className="text-lg text-gray-700 leading-relaxed">
-             With over a decade of expertise in crafting exceptional Sri Lanka tours, L S L Adventure Travels & Tours is a trusted Sri Lanka travel agency dedicated to showcasing the island’s breathtaking landscapes, rich culture, and unforgettable experiences. From immersive cultural journeys and thrilling adventures to relaxing escapes, we offer carefully designed Sri Lanka tour packages tailored to suit every type of traveler from around the world.
+              With over a decade of expertise in crafting exceptional Sri Lanka tours, L S L Adventure Travels & Tours is a trusted Sri Lanka travel agency dedicated to showcasing the island’s breathtaking landscapes, rich culture, and unforgettable experiences. From immersive cultural journeys and thrilling adventures to relaxing escapes, we offer carefully designed Sri Lanka tour packages tailored to suit every type of traveler from around the world.
             </p>
 
             <p className="text-lg text-gray-700 leading-relaxed">
-             We specialize in private tours in Sri Lanka, delivering fully personalized and custom tour packages to match your interests, schedule, and travel style. Our team of licensed, professional, and highly knowledgeable chauffeur guides ensures safe, comfortable, and insightful journeys—from airport transfers to island-wide tours. Having partnered with reputed international travel agents and earned excellent reviews on TripAdvisor, we take pride in delivering reliable service at competitive prices. Travel Sri Lanka with confidence and let us turn your journey into a truly memorable experience—where every destination tells a story and every moment feels extraordinary.
+              We specialize in private tours in Sri Lanka, delivering fully personalized and custom tour packages to match your interests, schedule, and travel style. Our team of licensed, professional, and highly knowledgeable chauffeur guides ensures safe, comfortable, and insightful journeys—from airport transfers to island-wide tours. Having partnered with reputed international travel agents and earned excellent reviews on TripAdvisor, we take pride in delivering reliable service at competitive prices. Travel Sri Lanka with confidence and let us turn your journey into a truly memorable experience—where every destination tells a story and every moment feels extraordinary.
             </p>
 
             {/* Features */}

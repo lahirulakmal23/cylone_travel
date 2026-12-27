@@ -26,7 +26,7 @@ export default function TourFilters({
   onReset,
 }: Props) {
   return (
-    <aside className="rounded-md bg-white p-6 border border-gray-200 h-fit sticky top-4">
+    <aside className="rounded-xl bg-white p-6 border border-gray-200 h-fit sticky top-4">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-bold">Search Tours</h2>
         <button

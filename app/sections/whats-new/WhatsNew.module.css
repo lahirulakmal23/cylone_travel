@@ -1,0 +1,235 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: #0e2d34;
+  color: white;
+}
+.background {
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #082a30df, #0a2a2cc9), #04232766;
+}
+.content {
+  position: relative;
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 64px 48px 58px;
+}
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #00bad0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.eyebrow span {
+  display: inline-block;
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00bad0);
+}
+.eyebrow span:last-child {
+  transform: rotate(180deg);
+}
+.header h2 {
+  margin-top: 22px;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.header h2 span {
+  color: #00b8cb;
+}
+.subtitle {
+  margin-top: 18px;
+  color: #e3ebed;
+  font-size: clamp(16px, 1.5vw, 20px);
+}
+.explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex: none;
+  min-height: 58px;
+  border: 1px solid #ffffff70;
+  border-radius: 999px;
+  padding: 0 26px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.explore:hover {
+  background: #ffffff24;
+  transform: translateY(-2px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 470px;
+  overflow: hidden;
+  border: 1px solid #ffffff50;
+  border-radius: 28px;
+  background: #1c4043;
+  isolation: isolate;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #b7f8ff;
+}
+.cardImage {
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.card:hover .cardImage {
+  transform: scale(1.06);
+}
+.cardShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #071b25b8 0%,
+    #071b2545 45%,
+    #071b25cf 100%
+  );
+}
+.cardContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px;
+}
+.category {
+  margin-bottom: 12px;
+  color: #7ce2eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.cardTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: clamp(24px, 2vw, 34px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin-top: 18px;
+  color: #f0f5f5;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cardFooter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 28px 22px;
+  border-top: 1px solid #ffffff75;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.roundArrow {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #ffffff8c;
+  border-radius: 50%;
+  background: #ffffff26;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.card:hover .roundArrow {
+  background: #e8fff1;
+  color: #0b5155;
+}
+.card:focus-visible,
+.explore:focus-visible {
+  outline: 3px solid #32d5e5;
+  outline-offset: 4px;
+}
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    height: 430px;
+  }
+}
+@media (max-width: 700px) {
+  .content {
+    padding: 52px 22px;
+  }
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .card {
+    height: 400px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  .eyebrow span {
+    width: 26px;
+  }
+  .cardTitle {
+    font-size: 27px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardImage,
+  .explore,
+  .roundArrow {
+    transition: none;
+  }
+}

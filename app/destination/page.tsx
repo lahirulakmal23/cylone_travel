@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Destinationcard from "../componets/DestinationCard";
-import Link from "next/link";
+import Destinationcard from "../components/DestinationCard";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 export default function ToursPage() {
   return (
     <>
-      <section className="relative h-[300px] md:h-[400px] overflow-hidden font-sans">
+    <Navbar />
+      <section className="relative min-h-[340px] overflow-hidden md:min-h-[400px]">
         <Image
           src="/images/slide7.jpg"
           alt="Tours Banner"
@@ -18,7 +20,7 @@ export default function ToursPage() {
         />
         
         <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+        <div className="relative z-10 flex flex-col items-start lg:mx-12 px-4 pb-12 pt-36 text-left sm:px-6 lg:px-8">
           <p className="mb-4 text-sm font-medium text-white/80">
             Home / Destination
           </p>
@@ -35,6 +37,7 @@ export default function ToursPage() {
       </section>
 
       <Destinationcard />
+      <Footer />
     </>
   );
 }
