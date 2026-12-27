@@ -1,10 +1,10 @@
 export const slides = [
   {
-    src: "/images/slide7.jpg",
+    src: "/images/sigiriya-new.jpg",
     alt: "Sri Lanka Landscape",
   },
   {
-    src: "/images/slider2.jpg",
+    src: "/images/safari.jpg",
     alt: "Sri Lanka Beach",
   },
   {
