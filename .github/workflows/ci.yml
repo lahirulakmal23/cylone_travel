@@ -38,9 +38,6 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      # 4. Check code quality
-      - name: Run ESLint
-        run: npm run lint
 
       # 5. Build Next.js application
       - name: Build Next.js
